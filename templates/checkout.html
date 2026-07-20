@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Checkout — ShopWave{% endblock %}
+{% block content %}
+<h1 style="margin-bottom:1.5rem;">Checkout</h1>
+
+<div style="display:flex;gap:2rem;flex-wrap:wrap;">
+  <div style="flex:2;min-width:300px;">
+    <form method="POST" style="background:white;padding:1.5rem;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+      <label style="display:block;margin-bottom:0.5rem;font-weight:bold;">Full Name</label>
+      <input type="text" name="name" required style="width:100%;padding:0.7rem;border:1px solid #ddd;border-radius:6px;margin-bottom:1rem;">
+
+      <label style="display:block;margin-bottom:0.5rem;font-weight:bold;">Shipping Address</label>
+      <input type="text" name="address" required placeholder="123 Main St, City" style="width:100%;padding:0.7rem;border:1px solid #ddd;border-radius:6px;margin-bottom:1rem;">
+
+      <label style="display:block;margin-bottom:0.5rem;font-weight:bold;">Email</label>
+      <input type="email" name="email" required style="width:100%;padding:0.7rem;border:1px solid #ddd;border-radius:6px;margin-bottom:1rem;">
+
+      <button type="submit" class="btn btn-success" style="font-size:1.1rem;padding:0.8rem 2rem;width:100%;">Place Order — ${{ "%.2f"|format(total) }}</button>
+    </form>
+  </div>
+  <div style="flex:1;min-width:250px;background:white;padding:1.5rem;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+    <h3 style="margin-bottom:1rem;">Order Summary</h3>
+    {% for item in cart %}
+    <div style="display:flex;justify-content:space-between;padding:0.4rem 0;border-bottom:1px solid #eee;">
+      <span>{{ item.name }} × {{ item.qty }}</span>
+      <span>${{ "%.2f"|format(item.price * item.qty) }}</span>
+    </div>
+    {% endfor %}
+    <div style="display:flex;justify-content:space-between;font-weight:bold;font-size:1.2rem;margin-top:0.8rem;">
+      <span>Total</span>
+      <span>${{ "%.2f"|format(total) }}</span>
+    </div>
+  </div>
+</div>
+{% endblock %}

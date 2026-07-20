@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Order Confirmed!{% endblock %}
+{% block content %}
+<div style="text-align:center;padding:3rem;">
+  <div style="font-size:4rem;margin-bottom:1rem;">🎉</div>
+  <h1>Order Confirmed!</h1>
+  <p style="font-size:1.2rem;color:#555;margin:1rem 0;">
+    Thank you, <strong>{{ name }}</strong>! Your order <strong>#{{ order_id }}</strong> has been placed.
+  </p>
+  <p style="color:#888;">You'll receive a confirmation email shortly.</p>
+  <a href="/" class="btn btn-primary" style="margin-top:1.5rem;font-size:1.1rem;">Continue Shopping</a>
+</div>
+{% endblock %}

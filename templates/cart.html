@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Cart — ShopWave{% endblock %}
+{% block content %}
+<h1 style="margin-bottom:1.5rem;">Shopping Cart</h1>
+
+{% if cart %}
+<table style="width:100%;border-collapse:collapse;background:white;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+  <thead>
+    <tr style="background:#0d3b3b;color:white;">
+      <th style="padding:0.8rem;text-align:left;">Product</th>
+      <th style="padding:0.8rem;">Price</th>
+      <th style="padding:0.8rem;">Qty</th>
+      <th style="padding:0.8rem;">Total</th>
+      <th style="padding:0.8rem;"></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in cart %}
+    <tr style="border-bottom:1px solid #eee;">
+      <td style="padding:0.8rem;">{{ item.name }}</td>
+      <td style="padding:0.8rem;text-align:center;">${{ "%.2f"|format(item.price) }}</td>
+      <td style="padding:0.8rem;text-align:center;">
+        <input type="number" value="{{ item.qty }}" min="0" style="width:60px;padding:0.3rem;text-align:center;"
+               onchange="updateCart({{ item.id }}, this.value)">
+      </td>
+      <td style="padding:0.8rem;text-align:center;font-weight:bold;">${{ "%.2f"|format(item.price * item.qty) }}</td>
+      <td style="padding:0.8rem;text-align:center;">
+        <button class="btn btn-sm btn-danger" onclick="updateCart({{ item.id }}, 0)">Remove</button>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+  <tfoot>
+    <tr style="font-weight:bold;font-size:1.2rem;">
+      <td colspan="3" style="padding:1rem;text-align:right;">Total:</td>
+      <td style="padding:1rem;text-align:center;" id="cart-total">${{ "%.2f"|format(total) }}</td>
+      <td></td>
+    </tr>
+  </tfoot>
+</table>
+<div style="margin-top:1.5rem;text-align:right;">
+  <a href="/checkout" class="btn btn-success" style="font-size:1.1rem;padding:0.8rem 2rem;">Proceed to Checkout</a>
+</div>
+{% else %}
+<p style="text-align:center;padding:3rem;color:#888;">Your cart is empty. <a href="/">Start shopping!</a></p>
+{% endif %}
+
+<script>
+function updateCart(id, qty) {
+  qty = parseInt(qty) || 0;
+  fetch('/api/cart/update', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({product_id:id, qty:qty}) })
+    .then(r => r.json())
+    .then(data => {
+      document.getElementById('cart-count').textContent = data.cart_count;
+      if (qty === 0) location.reload();
+      else document.getElementById('cart-total').textContent = '$' + data.total;
+    });
+}
+</script>
+{% endblock %}

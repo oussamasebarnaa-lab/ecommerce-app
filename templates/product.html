@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} — ShopWave{% endblock %}
+{% block content %}
+<div style="display:flex;gap:2rem;flex-wrap:wrap;">
+  <div style="flex:1;min-width:300px;background:#e9ecef;border-radius:8px;height:300px;display:flex;align-items:center;justify-content:center;font-size:5rem;">📦</div>
+  <div style="flex:1;min-width:300px;">
+    <h1>{{ product.name }}</h1>
+    <p style="color:#888;margin:0.5rem 0;">{{ product.category }}</p>
+    <p style="font-size:2rem;font-weight:bold;color:#1a8a7a;margin:1rem 0;">${{ "%.2f"|format(product.price) }}</p>
+    <p style="line-height:1.6;color:#555;">{{ product.description }}</p>
+    <div style="margin-top:1.5rem;display:flex;gap:0.8rem;">
+      <button class="btn btn-success" onclick="addToCart({{ product.id }})">Add to Cart</button>
+      <a href="/" class="btn btn-primary">Back to Shop</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

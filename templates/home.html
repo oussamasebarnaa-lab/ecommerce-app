@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}ShopWave — {{ selected|capitalize }}{% endblock %}
+{% block content %}
+<h1 style="margin-bottom:1.5rem;">Products</h1>
+
+<div style="margin-bottom:1.5rem;">
+  <a href="/?category=all" class="btn btn-sm {% if selected=='all' %}btn-primary{% else %}" style="background:#eee;color:#333{% endif %}">All</a>
+  {% for cat in categories %}
+    <a href="/?category={{ cat }}" class="btn btn-sm {% if selected==cat %}btn-primary{% else %}" style="background:#eee;color:#333{% endif %}">{{ cat }}</a>
+  {% endfor %}
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.5rem;">
+  {% for p in products %}
+  <div style="background:white;border-radius:8px;padding:1.2rem;box-shadow:0 2px 8px rgba(0,0,0,0.06);display:flex;flex-direction:column;">
+    <div style="height:140px;background:#e9ecef;border-radius:6px;margin-bottom:0.8rem;display:flex;align-items:center;justify-content:center;font-size:3rem;">📦</div>
+    <h3 style="font-size:1.1rem;margin-bottom:0.3rem;">{{ p.name }}</h3>
+    <p style="color:#888;font-size:0.85rem;margin-bottom:0.5rem;">{{ p.category }}</p>
+    <p style="font-size:0.9rem;color:#666;flex:1;">{{ p.description[:60] }}...</p>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:0.8rem;">
+      <span style="font-size:1.2rem;font-weight:bold;color:#1a8a7a;">${{ "%.2f"|format(p.price) }}</span>
+      <div>
+        <a href="/product/{{ p.id }}" class="btn btn-sm btn-primary">View</a>
+        <button class="btn btn-sm btn-success" onclick="addToCart({{ p.id }})">+Cart</button>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
